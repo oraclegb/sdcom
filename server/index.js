@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
 const PORT = 5000;
@@ -59,4 +60,11 @@ app.get('/api/systems', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`CyberShield SOC API server running on port ${PORT}`);
+});
+
+// Serve static files from client/dist (production)
+const distPath = path.join(__dirname, '..', 'client', 'dist');
+app.use(express.static(distPath));
+app.get('*', (req, res) => {
+  res.sendFile(path.join(distPath, 'index.html'));
 });
